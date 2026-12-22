@@ -21,3 +21,20 @@ pub fn is_prefix_string(s: String, words: Vec<String>) -> bool {
     }
     false
 }
+
+pub fn min_deletion(s: String, k: i32) -> i32 {
+    // 3545
+    let mut counts = [0; 26];
+    for b in s.bytes() {
+        counts[(b - b'a') as usize] += 1;
+    }
+
+    let mut freqs: Vec<i32> = counts.into_iter().filter(|&c| c > 0).collect();
+
+    let k = k as usize;
+    if freqs.len() <= k {
+        return 0;
+    }
+    freqs.sort_unstable();
+    freqs.iter().take(freqs.len() - k).sum()
+}
