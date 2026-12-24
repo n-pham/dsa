@@ -38,3 +38,16 @@ pub fn min_deletion(s: String, k: i32) -> i32 {
     freqs.sort_unstable();
     freqs.iter().take(freqs.len() - k).sum()
 }
+
+pub fn bulb_switch(n: i32) -> i32 {
+    // 319
+    (n as f64).sqrt() as i32
+    // let n = n as usize;
+    // let mut v = vec![1; n];
+    // for k in 2..=n {
+    //     for i in ((k-1)..n).step_by(k) {
+    //         v[i] ^= 1;
+    //     }
+    // }
+    // v.into_iter().sum()
+}
