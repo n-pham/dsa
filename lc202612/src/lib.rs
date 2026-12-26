@@ -51,3 +51,17 @@ pub fn bulb_switch(n: i32) -> i32 {
     // }
     // v.into_iter().sum()
 }
+
+pub fn toggle_light_bulbs(bulbs: Vec<i32>) -> Vec<i32> {
+    // 3842
+    let mut counts = [0usize; 101];
+    for bulb in bulbs {
+        counts[bulb as usize] += 1;
+    }
+    counts
+        .into_iter()
+        .enumerate()
+        .filter(|&(_, count)| count%2 == 1)
+        .map(|(num, _)| num as i32)
+        .collect()
+}
