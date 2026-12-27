@@ -65,3 +65,13 @@ pub fn toggle_light_bulbs(bulbs: Vec<i32>) -> Vec<i32> {
         .map(|(num, _)| num as i32)
         .collect()
 }
+
+pub fn traffic_signal(timer: i32) -> String {
+    // 3894
+    match timer {
+        0 => "Green",
+        30 => "Orange",
+        31..=90 => "Red",
+        _ => "Invalid",
+    }.to_string()
+}
