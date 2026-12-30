@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 pub fn first_matching_index(s: String) -> i32 {
     // 3884
     let bytes = s.as_bytes();
@@ -74,4 +76,38 @@ pub fn traffic_signal(timer: i32) -> String {
         31..=90 => "Red",
         _ => "Invalid",
     }.to_string()
+}
+
+pub fn kth_distinct_uniques(arr: Vec<String>, k: i32) -> String {
+    // 2053
+    let mut counts = HashMap::new();
+    let mut unique_pos = 0;
+    for s in &arr {
+        counts.entry(s).or_insert_with(|| {
+            unique_pos += 1;
+            1
+        });
+        if unique_pos == k {
+            return s.clone();
+        }
+    }
+    arr.into_iter().next().unwrap_or_default()
+}
+
+pub fn kth_distinct(arr: Vec<String>, k: i32) -> String {
+    // 2053
+    let mut counts = HashMap::with_capacity(arr.len());
+    for s in &arr {
+        *counts.entry(s.as_str()).or_insert(0) += 1;
+    }
+    let mut remaining = k;
+    for s in &arr {
+        if counts[s.as_str()] == 1 {
+            remaining -= 1;
+            if remaining == 0 {
+                return s.clone();
+            }
+        }
+    }
+    String::new()
 }
