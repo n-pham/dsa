@@ -111,3 +111,12 @@ pub fn kth_distinct(arr: Vec<String>, k: i32) -> String {
     }
     String::new()
 }
+
+pub fn find_center(edges: Vec<Vec<i32>>) -> i32 {
+    // 1791
+    let (e1, e2) = (&edges[0], &edges[1]);
+    if e1[0] == e2[0] || e1[0] == e2[1] {
+        return e1[0];
+    }
+    e1[1]
+}
