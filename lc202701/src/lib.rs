@@ -23,6 +23,23 @@ impl Solution {
     }
 }
 
+pub fn second_highest(s: String) -> i32 {
+    // 1796
+    let (mut large1, mut large2) = (-1i32, -1i32);
+    for digit in s.bytes() {
+        if digit.is_ascii_digit() {
+            let digit = (digit - b'0') as i32;
+            if digit > large1 {
+                large2 = large1;
+                large1 = digit;
+            } else if digit < large1 && digit > large2 {
+                large2 = digit;
+            }
+        }
+    }
+    large2
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
